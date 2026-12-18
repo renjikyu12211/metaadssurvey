@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Responses · Meta Ads Check-in</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#050505;--sf:#0F0F0F;--s2:#1F1F1F;--ink:#fff;--mut:#8C8C8C;--p:#6E30E8;--pl:#9B6BFF;--err:#ff6b6b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Anton,Impact,sans-serif;font-weight:400;font-style:italic;text-transform:uppercase;line-height:1.05;margin:0}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--pl);outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+.scroll{overflow-x:auto}
+header{background:var(--p);padding:28px 0 30px;position:relative;overflow:hidden}
+header::after{content:"";position:absolute;right:-60px;top:-40px;width:260px;height:320px;background:var(--bg);opacity:.12;transform:skewX(-18deg)}
+.tag{display:inline-block;font-weight:800;font-size:13px;background:var(--bg);padding:6px 12px;border-radius:999px;margin-bottom:22px;position:relative;z-index:1}
+header h1{font-size:clamp(34px,7vw,52px);position:relative;z-index:1}
+main{padding:26px 0 60px}
+.card{background:var(--sf);border:1px solid var(--s2);border-radius:16px;padding:22px}
+.btn{min-height:48px;padding:0 24px;border-radius:999px;border:0;font-weight:800;cursor:pointer;background:var(--p)}
+.btn.ghost{background:transparent;border:1.5px solid var(--s2)}
+.btn:disabled{opacity:.5;cursor:default}
+input[type=password],input[type=search]{width:100%;background:var(--bg);border:1.5px solid var(--s2);border-radius:10px;padding:12px 14px;font-size:16px}
+input:focus{border-color:var(--p);outline:none}
+.login{max-width:440px}
+.login h2{font-size:28px;margin-bottom:8px}
+.row{display:flex;gap:8px;margin-top:14px}
+.e{color:var(--err);font-size:14px;margin-top:8px}
+.sub,.msg{color:var(--mut);font-size:14px}
+.rhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px;margin-bottom:16px}
+.rhead h2{font-size:34px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.acts a{color:var(--pl);font-weight:700;font-size:14px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.kpi{background:var(--sf);border:1px solid var(--s2);border-radius:12px;padding:14px}
+.kpi b{display:block;font-family:Anton,sans-serif;font-size:32px;font-weight:400;line-height:1}
+.kpi span{color:var(--mut);font-size:13px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.filters input{flex:1 1 220px}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--s2);background:var(--bg);font-weight:700;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--p);border-color:var(--p)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:start;color:var(--mut);font-weight:600;padding:8px;border-bottom:1px solid var(--s2);white-space:nowrap}
+td{padding:10px 8px;border-bottom:1px solid var(--s2);vertical-align:top}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--s2)}
+.pill.core{background:var(--p)}
+details{margin-top:4px}summary{cursor:pointer;color:var(--pl);font-size:13px}
+.det{font-size:13px;color:#ccc;white-space:pre-wrap}
+@media(max-width:600px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--s2)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;color:var(--mut)}.stack td:empty{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><span class="tag">Sidekicks check-in · Admin</span><h1>Responses</h1></div></header>
+<main><div class="wrap">
+
+  <form class="card login" id="login">
+    <h2>Admin access</h2>
+    <p class="sub">Enter the admin passcode you set in the Apps Script.</p>
+    <input type="password" id="key" autocomplete="current-password" aria-label="Admin passcode">
+    <div class="row"><button class="btn" id="go">View responses</button></div>
+    <div class="e" id="lerr"></div>
+  </form>
+
+  <section id="view" hidden>
+    <div class="rhead">
+      <div><h2>All responses</h2><p class="sub" id="updated"></p></div>
+      <div class="acts">
+        <button class="btn" id="refresh" type="button">Refresh</button>
+        <button class="btn ghost" id="copy" type="button">Copy as CSV</button>
+        <a id="sheetLink" href="#" target="_blank" rel="noopener">Open sheet ↗</a>
+        <button class="btn ghost" id="logout" type="button">Lock</button>
+      </div>
+    </div>
+    <p class="msg" id="msg"></p>
+    <div class="kpis" id="kpis"></div>
+    <div class="filters">
+      <input type="search" id="q" placeholder="Search name or client…" aria-label="Search">
+      <button class="chip" data-f="all" aria-pressed="true">All</button>
+      <button class="chip" data-f="Core" aria-pressed="false">Core</button>
+      <button class="chip" data-f="Exclusive" aria-pressed="false">Exclusive</button>
+    </div>
+    <div class="card" style="padding:12px 14px"><div class="scroll"><table class="stack"><thead><tr><th>Submitted</th><th>Name</th><th>Type</th><th>Clients</th><th>Training</th><th>Confidence</th><th>Helpful</th></tr></thead><tbody id="rbody"></tbody></table></div>
+    <p class="msg" id="empty"></p></div>
+  </section>
+
+</div></main>
+
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script>
+{
+// ▼ Same Apps Script web app URL as in form.html
+const SCRIPT_URL='PASTE_YOUR_WEB_APP_URL_HERE';
+const SHEET_URL='https://docs.google.com/spreadsheets/d/1RSpUaJCVm1Y-zaqjqoCT84jIM2xduq_gOMzN3MKqT7Y/edit';
+
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEYS=['submittedAt','name','service','c1_name','c1_deleg','c1_delegNote','c1_access','c1_accessNote','c2_name','c2_deleg','c2_delegNote','c2_access','c2_accessNote','train','score','delay','confidence','helpful','confusing','comments'];
+let key='',headers=[],raw=[],rows=[],filter='all';
+$('sheetLink').href=SHEET_URL;
+
+const fmt=v=>{const d=new Date(v);return isNaN(d)?String(v??''):d.toLocaleString(undefined,{month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'})};
+
+async function load(){
+  if(SCRIPT_URL.startsWith('PASTE'))throw new Error('SCRIPT_URL is not set in responses.html yet.');
+  const res=await fetch(SCRIPT_URL+'?key='+encodeURIComponent(key));
+  const out=await res.json();
+  if(!out.ok)throw new Error(out.error==='unauthorized'?'Wrong passcode.':(out.error||'Could not read the sheet.'));
+  headers=out.headers;raw=out.rows;
+  rows=raw.map(r=>Object.fromEntries(KEYS.map((k,i)=>[k,r[i]??'']))).sort((a,b)=>new Date(b.submittedAt)-new Date(a.submittedAt));
+  $('updated').textContent='Updated '+fmt(new Date());
+  draw();
+}
+function draw(){
+  const avg=k=>rows.length?(rows.reduce((s,r)=>s+(+r[k]||0),0)/rows.length).toFixed(1):'–';
+  const k=[[rows.length,'Responses'],[rows.filter(r=>r.train==='Yes, completed').length,'Training completed'],[avg('confidence'),'Avg confidence'],[avg('helpful'),'Avg helpfulness']];
+  $('kpis').innerHTML=k.map(([v,l])=>`<div class="kpi"><b>${esc(v)}</b><span>${l}</span></div>`).join('');
+  const q=$('q').value.trim().toLowerCase();
+  const list=rows.filter(r=>(filter==='all'||r.service===filter)&&(!q||[r.name,r.c1_name,r.c2_name].join(' ').toLowerCase().includes(q)));
+  $('rbody').innerHTML=list.map(r=>{
+    const cl=[r.c1_name&&`${r.c1_name}: ${r.c1_deleg}; ${r.c1_access}`,r.c2_name&&`${r.c2_name}: ${r.c2_deleg||'–'}; ${r.c2_access||'–'}`].filter(Boolean);
+    const extra=[['Delegation note (1)',r.c1_delegNote],['Access blocker (1)',r.c1_accessNote],['Delegation note (2)',r.c2_delegNote],['Access blocker (2)',r.c2_accessNote],['Quiz score',r.score],['Training delay',r.delay],['Still confusing',r.confusing],['Comments',r.comments]].filter(x=>String(x[1]).trim());
+    return `<tr><td>${esc(fmt(r.submittedAt))}</td><td><b>${esc(r.name)}</b></td><td><span class="pill ${r.service==='Core'?'core':''}">${esc(r.service)}</span></td>
+    <td>${cl.map(esc).join('<br>')}${extra.length?`<details><summary>Notes</summary><div class="det">${extra.map(([a,b])=>esc(a+': '+b)).join('\n')}</div></details>`:''}</td>
+    <td>${esc(r.train)}</td><td>${esc(r.confidence)}/5</td><td>${esc(r.helpful)}/5</td></tr>`}).join('');
+  $('empty').textContent=!rows.length?'No responses yet.':!list.length?'No responses match.':'';
+}
+async function enter(){
+  $('lerr').textContent='';$('go').disabled=true;$('go').textContent='Loading…';
+  try{await load();$('login').hidden=true;$('view').hidden=false;try{sessionStorage.setItem('ss_admin_key',key)}catch{}}
+  catch(e){$('lerr').textContent=e.message;try{sessionStorage.removeItem('ss_admin_key')}catch{}}
+  finally{$('go').disabled=false;$('go').textContent='View responses'}
+}
+$('login').addEventListener('submit',e=>{e.preventDefault();key=$('key').value;if(key)enter()});
+$('refresh').onclick=async()=>{$('msg').textContent='Refreshing…';try{await load();$('msg').textContent=''}catch(e){$('msg').textContent=e.message}};
+$('logout').onclick=()=>{key='';try{sessionStorage.removeItem('ss_admin_key')}catch{};$('key').value='';$('view').hidden=true;$('login').hidden=false};
+$('q').addEventListener('input',draw);
+document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{filter=c.dataset.f;document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===c));draw()});
+$('copy').onclick=async()=>{
+  const c=v=>/[",\n]/.test(String(v))?'"'+String(v).replace(/"/g,'""')+'"':String(v);
+  const csv=[headers,...raw].map(r=>r.map(c).join(',')).join('\n');
+  try{await navigator.clipboard.writeText(csv);$('msg').textContent='Copied '+raw.length+' responses as CSV.'}catch{$('msg').textContent='Copy was blocked by the browser.'}
+};
+try{const k=sessionStorage.getItem('ss_admin_key');if(k){key=k;enter()}}catch{}
+}
+</script>
+</body>
+</html>

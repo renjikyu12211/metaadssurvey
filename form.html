@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meta Ads Training & Readiness Check-in</title>
+<meta name="description" content="A branded multi-step check-in form where Sidekicks report their Meta Ads training progress, task delegation, ad account access and readiness. Core Sidekicks answer the delegation and access questions twice, once per named client, while Exclusive Sidekicks answer once. Dark black and purple styling with bold condensed italic headings. The owner sees a responses table and can sync answers to a Google Sheet, like a Google Form with a linked spreadsheet.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#050505;--sf:#0F0F0F;--s2:#1F1F1F;--ink:#fff;--mut:#8C8C8C;--p:#6E30E8;--pl:#9B6BFF;--err:#ff6b6b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;font-style:italic;text-transform:uppercase;line-height:1.05;margin:0}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--pl);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+[hidden]{display:none!important}
+pre,.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--s2)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<style>
+header{background:var(--p);padding:28px 0 30px;position:relative;overflow:hidden}
+header::after{content:"";position:absolute;right:-60px;top:-40px;width:260px;height:320px;background:var(--bg);opacity:.12;transform:skewX(-18deg)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px;position:relative;z-index:1}
+.tag{font-weight:800;font-size:13px;background:var(--bg);padding:6px 12px;border-radius:999px}
+.tabs{display:flex;gap:6px}
+.tabs a{display:inline-flex;align-items:center;background:#fff;color:var(--p);border-radius:999px;padding:8px 16px;min-height:40px;font-weight:800;font-size:14px;text-decoration:none}
+header h1{font-size:clamp(34px,7vw,52px);position:relative;z-index:1}
+header p{max-width:60ch;margin:12px 0 0;font-size:16px;position:relative;z-index:1}
+</style>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <span class="tag">Sidekicks check-in</span>
+    </div>
+    <h1 id="htitle">Meta Ads Training &amp; Readiness Check-in</h1>
+    <p id="hdesc">Hi Sidekicks! Please take 2–3 minutes to complete this quick check-in regarding your Meta Ads training and task readiness. Your honest feedback will help us track progress and provide better support.</p>
+  </div>
+</header>
+
+<style>
+main{padding:26px 0 60px}
+.prog{display:flex;gap:6px;margin-bottom:8px}
+.prog i{flex:1;height:6px;border-radius:3px;background:var(--s2)}
+.prog i.on{background:var(--p)}
+.stepl{color:var(--mut);font-size:14px;margin-bottom:18px}
+.card{background:var(--sf);border:1px solid var(--s2);border-radius:16px;padding:22px}
+.card h2{font-size:28px;margin-bottom:4px}
+.sub{color:var(--mut);font-size:14px;margin:0 0 8px}
+.block{border-top:1px solid var(--s2);margin-top:22px;padding-top:20px}
+.block h3{font-size:22px;color:var(--pl)}
+.q{margin-top:22px}
+.q>label,.q>.lab{display:block;font-weight:700;margin-bottom:8px}
+.req{color:var(--pl)}
+.hint{color:var(--mut);font-size:14px;margin:-4px 0 8px}
+input[type=text],textarea{width:100%;background:var(--bg);border:1.5px solid var(--s2);border-radius:10px;padding:12px 14px;font-size:16px}
+input[type=text]:focus,textarea:focus{border-color:var(--p);outline:none}
+textarea{min-height:92px;resize:vertical}
+.opts{display:grid;gap:8px}
+.opt{display:flex;align-items:center;gap:12px;min-height:48px;padding:10px 14px;background:var(--bg);border:1.5px solid var(--s2);border-radius:10px;cursor:pointer}
+.opt input{accent-color:var(--p);width:18px;height:18px;margin:0}
+.opt:has(input:checked){border-color:var(--p);background:#160b2e}
+.opt small{color:var(--mut);display:block;font-size:13px}
+.scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.scale button{min-height:52px;border-radius:10px;border:1.5px solid var(--s2);background:var(--bg);font-weight:800;font-size:18px;cursor:pointer}
+.scale button[aria-pressed=true]{background:var(--p);border-color:var(--p)}
+.ends{display:flex;justify-content:space-between;gap:12px;color:var(--mut);font-size:13px;margin-top:6px}
+.ends span:last-child{text-align:end}
+.e{color:var(--err);font-size:14px;margin-top:6px}
+.q.bad input[type=text],.q.bad .opt,.q.bad .scale button{border-color:var(--err)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
+.btn{min-height:48px;padding:0 24px;border-radius:999px;border:0;font-weight:800;cursor:pointer;background:var(--p)}
+.btn.ghost{background:transparent;border:1.5px solid var(--s2)}
+.btn:disabled{opacity:.5;cursor:default}
+.note{background:#160b2e;border:1px solid var(--p);border-radius:10px;padding:12px 14px;font-size:14px;margin-bottom:16px}
+.done{text-align:center;padding:40px 22px}
+.done h2{font-size:40px;margin:10px 0}
+.bolt{width:64px;height:64px;margin:0 auto;background:var(--p);clip-path:polygon(58% 0,12% 58%,44% 58%,36% 100%,88% 38%,55% 38%)}
+</style>
+<main>
+  <div class="wrap" id="formView">
+    <div class="prog" id="prog"></div>
+    <div class="stepl" id="stepl"></div>
+        <form class="card" id="form" novalidate></form>
+    <div class="card done" id="done" hidden>
+      <div class="bolt"></div>
+      <h2>Thanks, Sidekick!</h2>
+      <p class="sub" style="font-size:16px">Your check-in was saved. We'll use it to plan your Meta Ads support.</p>
+      <button class="btn ghost" id="again" type="button" style="margin-top:14px">Submit another response</button>
+    </div>
+  </div>
+
+</main>
+
+<script>
+{
+// ▼ Paste your Apps Script web app URL here (see SETUP in Code.gs)
+const SCRIPT_URL='PASTE_YOUR_WEB_APP_URL_HERE';
+
+const DELEG=['Yes','No','In progress / Pending discussion'];
+const ACCESS=['Yes, full access','Yes, limited/view-only access','No'];
+const TRAIN=['Yes, completed','Currently in progress','Not started yet'];
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+let A={},step=0,done=false;
+const COND={
+  c1_delegNote:()=>A.c1_deleg&&A.c1_deleg!=='Yes', c1_accessNote:()=>A.c1_access&&A.c1_access!==ACCESS[0],
+  c2_delegNote:()=>A.c2_deleg&&A.c2_deleg!=='Yes', c2_accessNote:()=>A.c2_access&&A.c2_access!==ACCESS[0],
+  score:()=>A.train===TRAIN[0], delay:()=>A.train&&A.train!==TRAIN[0]
+};
+const R='<span class="req">*</span>';
+const nm=(p,f)=>`<span data-name="${p}">${f}</span>`;
+const text=(id,l,req,hint='')=>`<div class="q" data-id="${id}"><label for="${id}">${l} ${req?R:''}</label>${hint?`<p class="hint">${hint}</p>`:''}<input type="text" id="${id}" data-k="${id}" value="${esc(A[id])}"></div>`;
+const area=(id,l,hint='')=>`<div class="q" data-id="${id}"${COND[id]?` data-cond="${id}"`:''}><label for="${id}">${l}</label>${hint?`<p class="hint">${hint}</p>`:''}<textarea id="${id}" data-k="${id}">${esc(A[id])}</textarea></div>`;
+const radio=(id,l,opts,req)=>`<div class="q" data-id="${id}" role="radiogroup" aria-label="${esc(l.replace(/<[^>]+>/g,''))}"><div class="lab">${l} ${req?R:''}</div><div class="opts">${opts.map((o,i)=>`<label class="opt"><input type="radio" name="${id}" id="${id}_${i}" value="${esc(o)}" ${A[id]===o?'checked':''}><span>${esc(o)}</span></label>`).join('')}</div></div>`;
+const scale=(id,l,lo,hi)=>`<div class="q" data-id="${id}"><div class="lab">${l} ${R}</div><div class="scale">${[1,2,3,4,5].map(n=>`<button type="button" data-scale="${id}" data-v="${n}" aria-pressed="${A[id]==n}">${n}</button>`).join('')}</div><div class="ends"><span>1 – ${lo}</span><span>5 – ${hi}</span></div></div>`;
+
+function client(p,ord,single){
+  const who=single?'the client':nm(p,ord+' client');
+  const opt=!single&&p==='c2';
+  return `<div class="block">${single?'':`<h3>— ${nm(p,ord+' client')} —</h3>`}
+  ${text(p+'_name',single?'Client / Account Name':ord+' Client Name',!opt,opt?'Leave blank if you only have 1 client.':'')}
+  ${radio(p+'_deleg',`Has the Meta Ads task for ${who} been delegated to you?`,DELEG,p==='c1')}
+  ${area(p+'_delegNote','If "No" or "Pending", please briefly explain why.')}
+  ${radio(p+'_access',`Do you currently have access to ${who}'s Meta Ads account?`,ACCESS,p==='c1')}
+  ${area(p+'_accessNote','If "No" or "Limited", what is the blocker or reason?')}</div>`;
+}
+const SECTIONS={
+  basic:{t:'Basic Information & Service Type',h:()=>text('name','Full Name',true)+radio('service','Service Type',['Core','Exclusive'],true)+`<p class="hint" style="margin-top:10px">Core: you'll answer for both of your clients. Exclusive: one client.</p>`},
+  core:{t:'Task Delegation & Access',s:'For Core Sidekicks — answer for each client.',h:()=>client('c1','1st')+client('c2','2nd')},
+  excl:{t:'Task Delegation & Access',s:'For Exclusive Sidekicks.',h:()=>client('c1','',true)},
+  training:{t:'Training Progress & Assessment',h:()=>radio('train','Have you completed the Meta Ads training?',TRAIN,true)
+    +`<div class="q" data-id="score" data-cond="score"><label for="score">If "Yes, completed", what was your final quiz/assessment score?</label><p class="hint">Please indicate if you got a perfect score or your actual score (e.g., 10/10, 8/10).</p><input type="text" id="score" data-k="score" value="${esc(A.score)}"></div>`
+    +area('delay','If "Currently in progress" or "Not started yet", please briefly explain why.','Example: Busy with other priority tasks, waiting for the training link/access, still reviewing the modules, etc.')},
+  feedback:{t:'Readiness & Feedback',h:()=>scale('confidence','How confident are you in handling Meta Ads tasks on your own?','Not confident at all (Need a lot of guidance)','Very confident (Ready to execute independently)')
+    +scale('helpful','How helpful has the training been so far?','Not helpful at all','Extremely helpful')
+    +area('confusing','What part of the training or Meta Ads process do you still find confusing or need help with?')
+    +area('comments','Other comments, questions, or suggestions?')}
+};
+const steps=()=>['basic',A.service==='Exclusive'?'excl':'core','training','feedback'];
+
+function names(){for(const s of document.querySelectorAll('[data-name]')){const v=(A[s.dataset.name+'_name']||'').trim();s.textContent=v||(s.dataset.name==='c1'?'1st client':'2nd client')}}
+function conds(){for(const q of document.querySelectorAll('[data-cond]'))q.hidden=!COND[q.dataset.cond]()}
+function render(){
+  const st=steps(),S=SECTIONS[st[step]];
+  $('prog').innerHTML=st.map((_,i)=>`<i class="${i<=step?'on':''}"></i>`).join('');
+  $('stepl').textContent=`Section ${step+1} of ${st.length}`;
+  $('form').innerHTML=`<h2>${S.t}</h2>${S.s?`<p class="sub">${S.s}</p>`:''}${S.h()}
+   <div class="nav"><button type="button" class="btn ghost" id="back" ${step?'':'style="visibility:hidden"'}>Back</button>
+   <button type="submit" class="btn" id="next">${step===st.length-1?'Submit':'Next'}</button></div>`;
+  names();conds();
+  $('form').hidden=done;$('done').hidden=!done;$('prog').hidden=done;$('stepl').hidden=done;
+}
+function required(){
+  const key=steps()[step],r=[];
+  if(key==='basic')r.push('name','service');
+  if(key==='core'||key==='excl'){r.push('c1_name','c1_deleg','c1_access');if(key==='core'&&(A.c2_name||'').trim())r.push('c2_deleg','c2_access')}
+  if(key==='training')r.push('train');
+  if(key==='feedback')r.push('confidence','helpful');
+  return r;
+}
+function clearErr(q){q.classList.remove('bad');q.querySelector('.e')?.remove()}
+function validate(){
+  let first=null;
+  document.querySelectorAll('.q').forEach(clearErr);
+  for(const id of required()){
+    if(String(A[id]??'').trim())continue;
+    const q=document.querySelector(`.q[data-id="${id}"]`);if(!q)continue;
+    q.classList.add('bad');q.insertAdjacentHTML('beforeend','<div class="e">This question is required.</div>');first??=q;
+  }
+  if(first){first.scrollIntoView({block:'center'});first.querySelector('input,button')?.focus({preventScroll:true})}
+  return !first;
+}
+function payload(){
+  const o={name:(A.name||'').trim(),service:A.service};
+  const use=A.service==='Core'?['c1','c2']:['c1'];
+  for(const k of ['c1','c2'])for(const f of ['name','deleg','delegNote','access','accessNote']){
+    const id=k+'_'+f;o[id]=use.includes(k)&&(!COND[id]||COND[id]())?(A[id]||'').trim():'';
+  }
+  o.train=A.train;o.score=COND.score()?(A.score||'').trim():'';o.delay=COND.delay()?(A.delay||'').trim():'';
+  o.confidence=+A.confidence;o.helpful=+A.helpful;o.confusing=(A.confusing||'').trim();o.comments=(A.comments||'').trim();
+  return o;
+}
+
+const F=$('form');
+F.addEventListener('input',e=>{const k=e.target.dataset.k;if(k){A[k]=e.target.value;if(k.endsWith('_name'))names();if(e.target.value.trim())clearErr(e.target.closest('.q'));save()}});
+F.addEventListener('change',e=>{if(e.target.type==='radio'){A[e.target.name]=e.target.value;conds();clearErr(e.target.closest('.q'));save()}});
+F.addEventListener('click',e=>{
+  const b=e.target.closest('[data-scale]');
+  if(b){A[b.dataset.scale]=+b.dataset.v;for(const x of b.parentNode.children)x.setAttribute('aria-pressed',x===b);clearErr(b.closest('.q'));save()}
+  if(e.target.id==='back'){step--;render();scrollTo(0,0);save()}
+});
+F.addEventListener('submit',async e=>{
+  e.preventDefault();if(!validate())return;
+  if(step<steps().length-1){step++;render();scrollTo(0,0);save();return}
+  const btn=$('next');btn.disabled=true;btn.textContent='Saving…';
+  F.querySelector('.e.send')?.remove();
+  try{
+    if(SCRIPT_URL.startsWith('PASTE'))throw new Error('The form is not connected to the Google Sheet yet (SCRIPT_URL is missing).');
+    const res=await fetch(SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload())});
+    const out=await res.json();
+    if(!out.ok)throw new Error(out.error||'The sheet did not accept the response.');
+    A={};step=0;done=true;render();scrollTo(0,0);save();
+  }catch(err){
+    btn.disabled=false;btn.textContent='Submit';
+    F.querySelector('.nav').insertAdjacentHTML('beforebegin',`<div class="e send" style="margin-top:16px">Couldn't send your answers: ${esc(err.message)} Your answers are still here — please try again.</div>`);
+  }
+});
+$('again').onclick=()=>{done=false;render();save()};
+
+// keep an unsent draft in this browser if the page is reloaded
+function save(){try{sessionStorage.setItem('ss_metaads_draft',JSON.stringify({A,step,done}))}catch{}}
+try{const d=JSON.parse(sessionStorage.getItem('ss_metaads_draft')||'{}');A=d.A||{};step=d.step||0;done=!!d.done}catch{}
+render();
+}
+</script>
+</body>
+</html>
