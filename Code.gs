@@ -36,6 +36,7 @@ function doPost(e) {
   try {
     lock.waitLock(10000);
     const d = JSON.parse(e.postData.contents || '{}');
+    if (d.action === 'delete') return deleteRow_(d);
     if (!d.name || !d.service) return json_({ ok: false, error: 'Missing name or service type.' });
     const NUMERIC = ['confidence', 'helpful'];
     const clean = (f, v) => {
@@ -55,10 +56,32 @@ function doPost(e) {
   }
 }
 
+function authorized_(given) {
+  const key = PropertiesService.getScriptProperties().getProperty('ADMIN_KEY');
+  return !!key && given === key;
+}
+
+// Delete one response (passcode protected). The page sends the row exactly as
+// it saw it; only a sheet row with identical contents is deleted, so a changed
+// sheet can never cause the wrong response to be removed.
+function deleteRow_(d) {
+  if (!authorized_(d.key)) return json_({ ok: false, error: 'unauthorized' });
+  if (!Array.isArray(d.row)) return json_({ ok: false, error: 'No response given.' });
+  const sh = sheet_();
+  const values = sh.getDataRange().getDisplayValues();
+  const want = JSON.stringify(d.row.map(String));
+  for (let i = 1; i < values.length; i++) {
+    if (JSON.stringify(values[i]) === want) {
+      sh.deleteRow(i + 1);
+      return json_({ ok: true });
+    }
+  }
+  return json_({ ok: false, error: 'That response was not found. It may already be deleted.' });
+}
+
 // Responses page (passcode protected)
 function doGet(e) {
-  const key = PropertiesService.getScriptProperties().getProperty('ADMIN_KEY');
-  if (!key || !e.parameter || e.parameter.key !== key) return json_({ ok: false, error: 'unauthorized' });
+  if (!authorized_(e.parameter && e.parameter.key)) return json_({ ok: false, error: 'unauthorized' });
   const values = sheet_().getDataRange().getDisplayValues();
   return json_({ ok: true, headers: values[0] || [], rows: values.slice(1) });
 }

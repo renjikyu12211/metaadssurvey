@@ -52,6 +52,9 @@ td{padding:10px 8px;border-bottom:1px solid var(--s2);vertical-align:top}
 .pill.core{background:var(--p)}
 details{margin-top:4px}summary{cursor:pointer;color:var(--pl);font-size:13px}
 .det{font-size:13px;color:#ccc;white-space:pre-wrap}
+.del{min-height:36px;padding:0 14px;border-radius:999px;border:1.5px solid var(--s2);background:transparent;color:var(--err);font-weight:700;font-size:13px;cursor:pointer}
+.del:hover{border-color:var(--err)}
+.del:disabled{opacity:.5;cursor:default}
 @media(max-width:600px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--s2)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;color:var(--mut)}.stack td:empty{display:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -86,7 +89,7 @@ details{margin-top:4px}summary{cursor:pointer;color:var(--pl);font-size:13px}
       <button class="chip" data-f="Core" aria-pressed="false">Core</button>
       <button class="chip" data-f="Exclusive" aria-pressed="false">Exclusive</button>
     </div>
-    <div class="card" style="padding:12px 14px"><div class="scroll"><table class="stack"><thead><tr><th>Submitted</th><th>Name</th><th>Type</th><th>Clients</th><th>Training</th><th>Confidence</th><th>Helpful</th></tr></thead><tbody id="rbody"></tbody></table></div>
+    <div class="card" style="padding:12px 14px"><div class="scroll"><table class="stack"><thead><tr><th>Submitted</th><th>Name</th><th>Type</th><th>Clients</th><th>Training</th><th>Confidence</th><th>Helpful</th><th>Actions</th></tr></thead><tbody id="rbody"></tbody></table></div>
     <p class="msg" id="empty"></p></div>
   </section>
 
@@ -113,7 +116,7 @@ async function load(){
   const out=await res.json();
   if(!out.ok)throw new Error(out.error==='unauthorized'?'Wrong passcode.':(out.error||'Could not read the sheet.'));
   headers=out.headers;raw=out.rows;
-  rows=raw.map(r=>Object.fromEntries(KEYS.map((k,i)=>[k,r[i]??'']))).sort((a,b)=>new Date(b.submittedAt)-new Date(a.submittedAt));
+  rows=raw.map((r,ri)=>({...Object.fromEntries(KEYS.map((k,i)=>[k,r[i]??''])),_i:ri})).sort((a,b)=>new Date(b.submittedAt)-new Date(a.submittedAt));
   $('updated').textContent='Updated '+fmt(new Date());
   draw();
 }
@@ -128,7 +131,8 @@ function draw(){
     const extra=[['Delegation note (1)',r.c1_delegNote],['Access blocker (1)',r.c1_accessNote],['Delegation note (2)',r.c2_delegNote],['Access blocker (2)',r.c2_accessNote],['Quiz score',r.score],['Training delay',r.delay],['Still confusing',r.confusing],['Comments',r.comments]].filter(x=>String(x[1]).trim());
     return `<tr><td>${esc(fmt(r.submittedAt))}</td><td><b>${esc(r.name)}</b></td><td><span class="pill ${r.service==='Core'?'core':''}">${esc(r.service)}</span></td>
     <td>${cl.map(esc).join('<br>')}${extra.length?`<details><summary>Notes</summary><div class="det">${extra.map(([a,b])=>esc(a+': '+b)).join('\n')}</div></details>`:''}</td>
-    <td>${esc(r.train)}</td><td>${esc(r.confidence)}/5</td><td>${esc(r.helpful)}/5</td></tr>`}).join('');
+    <td>${esc(r.train)}</td><td>${esc(r.confidence)}/5</td><td>${esc(r.helpful)}/5</td>
+    <td><button type="button" class="del" data-i="${r._i}" aria-label="Delete response from ${esc(r.name)}">Delete</button></td></tr>`}).join('');
   $('empty').textContent=!rows.length?'No responses yet.':!list.length?'No responses match.':'';
 }
 async function enter(){
@@ -141,6 +145,21 @@ $('login').addEventListener('submit',e=>{e.preventDefault();key=$('key').value;i
 $('refresh').onclick=async()=>{$('msg').textContent='Refreshing…';try{await load();$('msg').textContent=''}catch(e){$('msg').textContent=e.message}};
 $('logout').onclick=()=>{key='';try{sessionStorage.removeItem('ss_admin_key')}catch{};$('key').value='';$('view').hidden=true;$('login').hidden=false};
 $('q').addEventListener('input',draw);
+$('rbody').addEventListener('click',async e=>{
+  const b=e.target.closest('.del');if(!b)return;
+  const row=raw[+b.dataset.i];if(!row)return;
+  if(!confirm(`Delete the response from ${row[1]||'this Sidekick'} (${fmt(row[0])})?\n\nThis removes it from the Google Sheet and can't be undone.`))return;
+  b.disabled=true;b.textContent='Deleting…';
+  try{
+    const res=await fetch(SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'delete',key,row})});
+    const out=await res.json();
+    if(!out.ok)throw new Error(out.error==='unauthorized'?'Wrong passcode.':(out.error||'Could not delete.'));
+    await load();$('msg').textContent='Response deleted.';
+  }catch(err){
+    $('msg').textContent="Couldn't delete: "+err.message;
+    try{await load()}catch{}
+  }
+});
 document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{filter=c.dataset.f;document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===c));draw()});
 $('copy').onclick=async()=>{
   const c=v=>/[",\n]/.test(String(v))?'"'+String(v).replace(/"/g,'""')+'"':String(v);
