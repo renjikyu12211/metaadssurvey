@@ -1,0 +1,15 @@
+# Plain HTML site: no build step, publish the repo folder as-is.
+[build]
+  publish = "."
+
+# The site's main address shows the check-in form.
+[[redirects]]
+  from = "/"
+  to = "/form.html"
+  status = 200
+
+# Short address for the admin responses page.
+[[redirects]]
+  from = "/admin"
+  to = "/responses.html"
+  status = 200
